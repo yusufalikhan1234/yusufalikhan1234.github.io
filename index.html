@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Yusuf Ali-Khan</title>
+<meta name="claude:search" content="Personal academic homepage of a theoretical physics graduate, in plain old-school HTML with default fonts, blue links and a small cat photo. Lists a master's thesis on quasinormal modes with corrections and current work, Lean proofs of curvature identities, and notes on curvature. Also: portfolio page for PhD applications.">
+<meta name="description" content="Yusuf Ali-Khan, theoretical physics graduate.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+</head>
+<body bgcolor="#ffffff" text="#000000" link="#0000ee" vlink="#551a8b">
+
+<h1>Yusuf Ali-Khan (<a href="https://github.com/yusufalikhan1234">github</a>, <a href="mailto:yusuf.ali-khan@outlook.com">yusuf.ali-khan@outlook.com</a>)</h1>
+
+<p>I am a theoretical physics graduate (MSci Physics with Theoretical Physics, 2026).</p>
+
+<p>I recently worked on computer checkable curvature proofs in Lean. During my master's year I studied QFT and AdS/CFT, guiding my research interests.</p>
+
+<p>In my spare time I like hiking and playing Tekken, in which I play <a href="https://www.youtube.com/watch?v=hs_t-T3ODas">Jin Kazama</a>!</p>
+
+<p>I also have a 3 year old British Blue called Inaya.</p>
+
+<p><img src="inaya.jpg" width="260" height="230" alt="Inaya, a grey British Blue cat, looking out of a brown paper bag"></p>
+
+<br>
+
+<h3>Thesis</h3>
+
+<ol>
+<li><p><a href="ali-khan-msci-thesis.pdf">Quasinormal modes of Schwarzschild and Schwarzschild&ndash;AdS black holes</a> (MSci thesis, 2026)</p></li>
+</ol>
+
+<p>The Schwarzschild half computes the frequencies for <i>l</i> = 2 to 6 and <i>n</i> = 0 to 6 with Leaver's continued fraction method. Eight of the nine modes compared with the literature agree to within 10<sup>&minus;6</sup>.</p>
+
+<p>The Schwarzschild&ndash;AdS half is based on Oran Gannot's paper <a href="https://arxiv.org/abs/1212.1907">Quasinormal modes for Schwarzschild&ndash;AdS black holes: exponential convergence to the real axis</a>. It follows his quasimode construction and tests his large-<i>l</i> expansion of the frequencies numerically.</p>
+
+<p>Both halves reproduce known results. The PDF is the original version, with the title page shortened. What I would now correct is listed <a href="#corrections">below</a>.</p>
+
+<br>
+
+<h3>Lean</h3>
+
+<ol>
+<li><p><a href="https://github.com/leanprover-community/physlib/pull/2506">The Ricci identity for coordinate metrics</a> (pull request to PhysLib, December 2026)</p></li>
+<li><p><a href="https://github.com/yusufalikhan1234/curvature-identities">Curvature identities in Lean 4</a> (the second Bianchi identity, the contracted Bianchi identity and &nabla;<sup><i>a</i></sup><i>G</i><sub><i>ab</i></sub> = 0, each with a short PDF of the written proof)</p></li>
+</ol>
+
+<p>The pull request proves &nabla;<sub><i>c</i></sub>&nabla;<sub><i>d</i></sub><i>V</i><sup><i>a</i></sup> &minus; &nabla;<sub><i>d</i></sub>&nabla;<sub><i>c</i></sub><i>V</i><sup><i>a</i></sup> = <i>R</i><sup><i>a</i></sup><sub><i>bcd</i></sub><i>V</i><sup><i>b</i></sup>, which PhysLib used as its sign convention without proving.</p>
+
+<p>Alex Vergara Gil has separate work on the results in the second item in <a href="https://github.com/leanprover-community/physlib/pull/2132">pull request 2132</a>.</p>
+
+<p>Lean code and PDF editing was done with Claude assistance.</p>
+
+<br>
+
+<h3>Notes</h3>
+
+<ol>
+<li><p><a href="riemann-curvature-identities.pdf">The Riemann curvature tensor: tensoriality, coordinate representation and identities</a> (16 pages, prepared with help from Claude)</p></li>
+</ol>
+
+<p>Standard results with full proofs, from the definition of curvature to the divergence-free Einstein tensor.</p>
+
+<br>
+
+<h3 id="corrections">Corrections to the thesis</h3>
+
+<ol>
+<li><p>Section 4.2, Table 2: agreement with the literature is quoted as <i>O</i>(10<sup>&minus;7</sup>), but for <i>l</i> = 4, <i>n</i> = 1 the difference is about 10<sup>&minus;4</sup>.</p></li>
+<li><p>Section 5.5: the AdS boundary is at <i>z</i> &rarr; 0, not <i>z</i> &rarr; &infin;. The horizon is at <i>z</i> &rarr; &infin;.</p></li>
+<li><p>Equation (99): this should be <i>h</i><sup>&minus;1</sup> = (2<i>l</i> + <i>d</i> &minus; 2)/2. The printed right-hand side is <i>h</i><sup>&minus;2</sup>.</p></li>
+<li><p>Section 7.1, Table 3: the parameters are missing. They are <i>d</i> = 3, <i>&mu;</i> = 0.1, <i>&nu;</i> = 3/2. The asymptotic column gives Gannot's published values and should be credited to him.</p></li>
+<li><p>Section 7.1: agreement with SLEIGN2 is below 1% for eight of the nine modes, not all of them. For <i>l</i> = 5, <i>n</i> = 0 the gap is 1.24%. Gannot's two other methods give 7.8945 and 7.8997 for this mode, close to the thesis value of 7.9008, so the SLEIGN2 value of 8.0004 may be the outlier.</p></li>
+<li><p>Section 7.2, Figure 5: the error of the leading-order formula shrinks like a power of <i>h</i>, not exponentially. Exponential accuracy is a property of the quasimodes.</p></li>
+<li><p>Section 7.3, Table 4: the fitted <i>c</i><sub><i>n</i>,3</sub> is consistent with zero for all three modes, so the data cannot show whether it vanishes.</p></li>
+<li><p>Section 7.3, Tables 5 and 6: for <i>d</i> = 6 the fit gives <i>c</i><sub>1</sub> = 0.209 &plusmn; 0.044, nearly five error bars from the predicted zero. The error bar is too small or the fit is unstable, so this case does not confirm the prediction. The <i>&mu;</i> and <i>&nu;</i> used for Table 5 are not stated.</p></li>
+<li><p>&ldquo;Schwarzschild&rdquo; is misspelt in several places (in my defence there was no autocorrect for it on Overleaf), and references 21 and 28 are the same paper.</p></li>
+</ol>
+
+<br>
+
+<h3>Currently</h3>
+
+<p>I am doing a Lean-assisted reproduction of <a href="https://arxiv.org/abs/1212.1907">Gannot's paper</a>. Honestly, the final version of my thesis was a little rushed.</p>
+
+<p>Planned, not done yet:</p>
+
+<ol>
+<li><p>Replace the fitted coefficients in my thesis with exact ones, by expanding the potential about its minimum.</p></li>
+<li><p>Use them to study the conjecture of Dias et al. on the large-<i>l</i> expansion for <i>d</i> &ge; 5: the first correction to the frequencies should fall off as <i>l</i><sup>&minus;(<i>d</i>&minus;2)/2</sup>. Gannot settles <i>d</i> = 3 and 4, and shows that the first two coefficients vanish for <i>d</i> &ge; 5.</p></li>
+<li><p>Prove parts of Gannot's paper in Lean, starting with the lowest mode of pure AdS, <i>r</i><sup><i>l</i></sup>(1 + <i>r</i><sup>2</sup>)<sup>&minus;(<i>l</i>+&Delta;)/2</sup> with &Delta; = <i>&nu;</i> + <i>d</i>/2, which should solve the wave equation at <i>&omega;</i> = <i>l</i> + &Delta;.</p></li>
+</ol>
+
+<br>
+
+<h3>Open problems I would like to tackle</h3>
+
+<ol>
+<li><p>The imaginary parts of the Schwarzschild&ndash;AdS frequencies, which set how fast the modes decay. Gannot proves they are at most exponentially small in <i>l</i>. How small are they exactly? There is a <a href="https://arxiv.org/abs/0811.1033">physics estimate</a> to compare with, and he suggests exact WKB methods for a sharper description.</p></li>
+</ol>
+
+</body>
+</html>
